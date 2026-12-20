@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Learn blockchain fast and teach it simply: 8 plain-English lessons, quizzes, XP, a Play Lab, and a transparent donation tracker demo." />
+<link rel="icon" href="data:," />
+<title>Blockchain Study Material — Learn, Play, Teach</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap');
+:root{
+  color-scheme:light dark;
+  --bg:#f4f8f7; --surface:#ffffff; --surface-alt:#e7f1ee; --text:#10222a; --dim:#52707a;
+  --border:#cfe0db; --accent:#0b5563; --on-accent:#ffffff; --gold:#f5a623; --gold-ink:#7a4d00;
+  --coral:#e04a38; --coral-bg:#fdecea; --green:#178a50; --green-bg:#e6f5ec; --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0a1a1f; --surface:#12272e; --surface-alt:#1a333c; --text:#eef6f4; --dim:#9db8be;
+    --border:#27444d; --accent:#2ea3b8; --on-accent:#04222a; --gold-ink:#ffd88a;
+    --coral:#ff8a7a; --coral-bg:#3d1f1a; --green:#4ade80; --green-bg:#14301f; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:36px}
+button:disabled{cursor:default}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0}
+fieldset{border:0;padding:0}
+.font-display{font-family:"Baloo 2",system-ui,sans-serif}
+.tabular{font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:768px;margin:0 auto;padding:16px 16px 32px}
+.dim{color:var(--dim)} .small{font-size:14px} .green{color:var(--green)} .coral{color:var(--coral)}
+/* header */
+.hero{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hero h1{font-size:24px;line-height:1.2}
+.hero .sub{font-size:14px;opacity:.88;margin-top:2px}
+.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.xp-pill{background:var(--gold);color:#3a2700;border-radius:999px;padding:2px 12px;font-weight:800;font-size:16px}
+.streak{font-size:14px;font-weight:600}
+.bar{height:12px;border-radius:999px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:12px}
+.bar>div{height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
+.badges{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.badges li{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.2);opacity:.75}
+.badges li.earned{background:var(--gold);color:#3a2700;opacity:1}
+/* github bar */
+.gh-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:14px}
+.gh-bar span{flex:1;min-width:200px;color:var(--dim)}
+.gh-bar strong{color:var(--text)}
+/* generic */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.alt{background:var(--surface-alt);border-radius:var(--radius);padding:16px}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:700;background:var(--accent);color:var(--on-accent)}
+.btn-gold{background:var(--gold);color:#3a2700}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-danger-ghost{background:transparent;border:1px solid var(--coral);color:var(--coral)}
+.btn-danger{background:var(--coral);color:#fff}
+.btn-block{width:100%;font-size:18px;padding:12px 20px}
+.btn:disabled{opacity:.5}
+.link-btn{background:none;border:0;color:var(--accent);font-weight:700;padding:6px 2px}
+section{margin-top:20px}
+h2.page{font-size:30px;line-height:1.15}
+.stack>*+*{margin-top:12px}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input[type=text],input:not([type]){width:100%;border:1px solid var(--border);background:var(--bg);
+  border-radius:12px;padding:10px 12px;min-height:44px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.msg-ok{color:var(--green);font-weight:600;font-size:14px}
+.msg-err{color:var(--coral);font-weight:600;font-size:14px}
+.pill-note{border-radius:12px;padding:12px;font-weight:600}
+.pill-note.ok{background:var(--green-bg);color:var(--green)}
+.pill-note.bad{background:var(--coral-bg);color:var(--coral)}
+/* learn */
+.continue{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:var(--radius);
+  background:var(--gold);color:#3a2700;padding:16px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.continue .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;display:block}
+.continue .t{font-size:18px;font-weight:800;display:block}
+.continue .grow{flex:1}
+.lesson-list{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
+.lesson{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.lesson.locked{opacity:.55}
+.num{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--surface-alt);color:var(--accent);font-size:18px;font-weight:800}
+.num.done{background:var(--green);color:#fff}
+.lesson .grow{flex:1;min-width:0}
+.lesson .t{font-size:18px;font-weight:800;line-height:1.25;display:block}
+.lesson .tag{font-size:14px;color:var(--dim);display:block}
+.lesson .meta{font-size:12px;font-weight:600;color:var(--dim);display:block;margin-top:2px}
+.chev{color:var(--dim);font-size:20px;flex-shrink:0}
+.donate-cta{width:100%;display:flex;gap:12px;align-items:center;text-align:left;margin-top:20px;background:var(--surface);
+  border:2px dashed var(--accent);border-radius:var(--radius);padding:16px}
+.story p{font-size:17px;line-height:1.65;margin-top:12px}
+.keypoints{list-style:none;padding:0;margin-top:8px;display:grid;gap:6px}
+.keypoints li{display:flex;gap:8px}
+.keypoints li::before{content:"✦";color:var(--gold-ink);flex-shrink:0}
+.quiz-q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
+.quiz-q legend{font-size:18px;font-weight:800;padding:0 4px;float:left;width:100%}
+.quiz-q legend+*{clear:both}
+.opt{width:100%;display:flex;gap:8px;align-items:center;text-align:left;border:2px solid var(--border);
+  background:var(--surface);border-radius:12px;padding:10px 12px;font-weight:500;margin-top:8px}
+.opt.chosen{border-color:var(--accent);background:var(--surface-alt)}
+.opt.right{border-color:var(--green);background:var(--green-bg)}
+.opt.wrong{border-color:var(--coral);background:var(--coral-bg)}
+/* lab */
+.check-list{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px;font-weight:500}
+.check-list li{display:flex;gap:8px;align-items:center}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.dot.done{border-color:var(--green);background:var(--green);color:#fff}
+.hash-out{word-break:break-all;background:var(--surface-alt);border-radius:12px;padding:8px 12px;font-size:14px;margin-top:8px}
+.lab-block{border:2px solid var(--green);background:var(--green-bg);border-radius:12px;padding:12px}
+.lab-block.broken{border-color:var(--coral);background:var(--coral-bg)}
+.lab-block .head{display:flex;justify-content:space-between;font-weight:800}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lab-grid input{background:var(--surface);border-radius:8px;padding:6px 8px;min-height:38px}
+.lab-grid label{font-size:12px;font-weight:600;color:var(--dim);display:block;margin-bottom:2px}
+.link-line{width:4px;height:20px;margin-left:24px;background:var(--green)}
+.link-line.broken{background:var(--coral)}
+.hash-lines{font-size:12px;color:var(--dim);word-break:break-all;margin-top:8px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* donate */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.chip{border-radius:999px;padding:8px 16px;font-weight:700;border:1px solid var(--border);background:var(--surface)}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip.dashed{border:2px dashed var(--accent);color:var(--accent)}
+.campaign-head{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:16px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.stats div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 4px}
+.stats .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.stats .v{font-size:18px;font-weight:800}
+.forms{display:grid;gap:16px;margin-top:16px}
+@media(min-width:640px){.forms{grid-template-columns:1fr 1fr}}
+.quick{display:flex;gap:8px}
+.quick button{flex:1;border:0;border-radius:999px;padding:7px 2px;font-weight:700;background:var(--surface-alt);color:var(--text)}
+.quick button.on{background:var(--green);color:#fff}
+.ledger{list-style:none;padding:0;margin-top:12px}
+.ledger .link-line{background:var(--accent);opacity:.4}
+.block-card{display:flex;gap:12px;align-items:flex-start}
+.block-icon{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.bi-don{background:var(--green-bg);color:var(--green)} .bi-spend{background:var(--coral-bg);color:var(--coral)}
+.bi-gen{background:var(--surface-alt);color:var(--accent)}
+.block-card .grow{flex:1;min-width:0}
+.block-card .t{font-size:18px;font-weight:800;line-height:1.25}
+.hash-small{font-size:12px;color:var(--dim);word-break:break-all;margin-top:4px}
+.amt{font-size:18px;font-weight:800;text-align:right}
+.follow-btn{border:0;border-radius:999px;background:var(--surface-alt);color:var(--accent);
+  padding:5px 12px;font-size:12px;font-weight:800;margin-top:4px;min-height:32px}
+.journey{margin:8px 0 0 24px;background:var(--surface-alt);border-radius:var(--radius);padding:16px}
+.journey ul{list-style:none;padding:0;margin-top:8px;display:grid;gap:6px;font-size:14px}
+.journey .j-amt{font-weight:800;color:var(--accent)}
+.empty{text-align:center;padding:20px;margin-top:20px}
+.empty .big{font-size:40px;color:var(--accent)}
+.empty-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+@media(min-width:640px){.empty-btns{flex-direction:row;justify-content:center}}
+/* teach */
+.script-card{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:20px;line-height:1.65}
+.analogy-list{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px}
+.flash{width:100%;min-height:144px;border:0;border-radius:var(--radius);padding:24px;text-align:center;
+  font-size:20px;font-weight:800;background:var(--surface-alt);color:var(--accent);margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.flash.flipped{background:var(--gold);color:#3a2700}
+.flash-nav{display:flex;gap:8px;margin-top:12px}
+.flash-nav button{flex:1}
+.glossary{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:12px}
+.glossary .g-row{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 16px;background:var(--surface-alt)}
+.glossary .g-row:nth-child(even){background:var(--surface)}
+.glossary dt{font-weight:800}
+.glossary dd{font-size:14px}
+.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-size:15px;line-height:1.55}
+code{background:var(--surface-alt);border-radius:6px;padding:1px 6px;font-size:13px}
+/* nav + toast */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.tabs .inner{max-width:768px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{background:none;border:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:8px 2px;font-size:12px;font-weight:700;color:var(--dim)}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs svg{width:22px;height:22px}
+#xpToast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:50;background:var(--gold);color:#3a2700;
+  border-radius:999px;padding:4px 16px;font-size:18px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+@keyframes floatUp{0%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-46px);opacity:0}}
+#xpToast.show{display:block;animation:floatUp 1.1s ease-out forwards}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.pop,.shake,#xpToast.show{animation:none}}
+</style>
+</head>
+<body>
+<div id="xpToast" role="status" class="font-display"></div>
+<div class="wrap">
+  <header id="appHeader"></header>
+  <div class="gh-bar">
+    <span><strong>GitHub Pages edition.</strong> One static file, no server — your XP, lessons and donations save in this browser.</span>
+    <button type="button" class="btn btn-gold" id="downloadBtn">Download index.html</button>
+  </div>
+  <main id="tabContent"></main>
+</div>
+<nav class="tabs" aria-label="Main sections"><div class="inner" id="tabNav"></div></nav>
+<script>
+"use strict";
+
+
+const LESSONS = [
+  {
+    id: "shared-notebook",
+    title: "What is a blockchain?",
+    minutes: 3,
+    tagline: "A shared notebook nobody can secretly edit",
+    story: [
+      "Imagine your class keeps one notebook for the picnic fund. Every time someone puts money in or takes money out, it is written in the notebook — and every student has an identical photocopy of every page.",
+      "If one student tries to secretly change an old page in their copy, it won't match everyone else's copies, so the class spots it instantly. That is a blockchain: a record book copied to many computers, where new entries are added in batches called blocks, and old entries are practically impossible to change quietly.",
+      "No single person owns the notebook. That is the whole point — trust comes from everyone checking, not from one boss.",
+    ],
+    keyPoints: [
+      "Blockchain = a shared record book (ledger) kept by many computers at once",
+      "Entries are grouped into blocks, added one after another",
+      "Old entries can't be edited secretly — other copies expose the change",
+      "No single owner; the network agrees on what is true",
+    ],
+    teachScript:
+      "\"Think of a notebook that the whole class photocopies after every page. To cheat, you'd have to change every student's copy at the same time. That's why blockchain records are so hard to fake.\"",
+    classroomPrompt:
+      "Ask: \"If only the class monitor held the notebook, what could go wrong?\" — that problem is what blockchain solves.",
+    quiz: [
+      {
+        q: "In the notebook story, why is cheating hard?",
+        options: [
+          "The notebook is locked in a safe",
+          "Everyone has a copy, so one changed copy stands out",
+          "The teacher watches all day",
+          "Pages are written in pencil",
+        ],
+        answer: 1,
+        why: "Many identical copies mean a secretly edited copy disagrees with everyone else's.",
+      },
+      {
+        q: "What is a 'block'?",
+        options: [
+          "A single coin",
+          "A batch of records added together",
+          "A password",
+          "A computer that mines",
+        ],
+        answer: 1,
+        why: "Records are grouped into blocks, and blocks are added one after another.",
+      },
+      {
+        q: "Who owns a public blockchain's record book?",
+        options: [
+          "One company",
+          "The government",
+          "No single owner — many computers share it",
+          "The first user",
+        ],
+        answer: 2,
+        why: "It is decentralised: thousands of computers hold and check the same ledger.",
+      },
+    ],
+  },
+  {
+    id: "hash-fingerprint",
+    title: "Hashes: digital fingerprints",
+    minutes: 3,
+    tagline: "Change one letter, the fingerprint changes completely",
+    story: [
+      "A hash is a fingerprint for data. Feed in any text — a name, an amount, a whole book — and a hashing formula (like SHA-256) spits out a fixed-length code, e.g. 9f2c…a41b.",
+      "Two magic properties: the same input always gives the same fingerprint, and changing even one character gives a completely different fingerprint. You also can't reverse it — the fingerprint doesn't reveal the original text.",
+      "In our donation tracker, every block's fingerprint is computed from its contents: donor, amount, note. Change ₹500 to ₹5,000 later and the fingerprint no longer matches — proof of tampering.",
+    ],
+    keyPoints: [
+      "Hash = fixed-length fingerprint of any data",
+      "Same input → same hash, every time",
+      "Tiny change in input → totally different hash",
+      "Hashes are one-way: you can't reconstruct the data from the hash",
+    ],
+    teachScript:
+      "\"A hash is like a fingerprint for a page. Rewrite even one word and the fingerprint changes — so we can always tell if a page was touched.\"",
+    classroomPrompt:
+      "Try it live in the Play Lab: type a name, note the hash, add one letter and watch it scramble.",
+    quiz: [
+      {
+        q: "You change a donation from ₹500 to ₹501. What happens to its hash?",
+        options: [
+          "It increases by 1",
+          "It stays the same",
+          "It changes completely",
+          "It becomes shorter",
+        ],
+        answer: 2,
+        why: "Hashes avalanche: the smallest input change produces an unrelated output.",
+      },
+      {
+        q: "Can you recover the original text from its hash?",
+        options: ["Yes, with the right key", "No — hashing is one-way", "Only on Sundays", "Yes, by reversing the letters"],
+        answer: 1,
+        why: "A hash proves data matches; it doesn't store or reveal the data.",
+      },
+      {
+        q: "Why do blockchains hash every block?",
+        options: [
+          "To make blocks smaller",
+          "To detect any later change to the block",
+          "To hide the amounts",
+          "To speed up the internet",
+        ],
+        answer: 1,
+        why: "Recompute the hash later; if it differs, the block was altered.",
+      },
+    ],
+  },
+  {
+    id: "the-chain",
+    title: "Why it's a chain",
+    minutes: 4,
+    tagline: "Each block locks the previous one in place",
+    story: [
+      "Every block stores two things: its own fingerprint, and the fingerprint of the block before it. So block 5 points at block 4, which points at block 3, all the way back to the first 'genesis' block.",
+      "Now imagine a fraudster edits an old donation in block 2. Block 2's fingerprint changes — but block 3 still stores the old fingerprint, so the link breaks visibly. To hide the edit they'd have to redo block 3, 4, 5… every block after it, faster than the honest network adds new ones. Practically impossible on a big network.",
+      "That linked structure is the 'chain' in blockchain, and it's why the ledger is called tamper-evident.",
+    ],
+    keyPoints: [
+      "Each block contains the previous block's hash",
+      "Editing history breaks every link after the edit",
+      "Fixing the chain means redoing all later blocks — too costly",
+      "The first block is called the genesis block",
+    ],
+    teachScript:
+      "\"Each page of the notebook ends with the fingerprint of the page before it. Tear out and rewrite an old page, and the fingerprints stop matching — the whole class can see the break.\"",
+    classroomPrompt:
+      "In the Play Lab, tamper with block 1's amount and ask students to spot which blocks turn red — and why.",
+    quiz: [
+      {
+        q: "What does each block store about the block before it?",
+        options: ["Its full contents", "Its hash (fingerprint)", "Its password", "Nothing"],
+        answer: 1,
+        why: "Storing the previous hash is what links blocks into a chain.",
+      },
+      {
+        q: "A fraudster edits block 2 of 100. What breaks?",
+        options: [
+          "Only block 2",
+          "The link from block 3 onwards — everything after must be redone",
+          "Nothing, edits are allowed",
+          "The genesis block only",
+        ],
+        answer: 1,
+        why: "Block 3 stored block 2's old hash, so the mismatch exposes the edit.",
+      },
+      {
+        q: "What is the genesis block?",
+        options: ["The biggest block", "The most recent block", "The very first block in the chain", "A block with no hash"],
+        answer: 2,
+        why: "Every chain starts with a genesis block; all others link back to it.",
+      },
+    ],
+  },
+  {
+    id: "consensus",
+    title: "Agreement without a boss",
+    minutes: 4,
+    tagline: "Consensus: how thousands of computers agree",
+    story: [
+      "If everyone holds a copy of the notebook, who decides what the next page says? That's consensus — the rules computers use to agree on the next block without a central boss.",
+      "Bitcoin uses Proof of Work: computers race to solve a hard maths puzzle (finding a hash with special properties). The winner proposes the next block; everyone else checks it in milliseconds. Cheating would mean out-racing the entire honest network, which costs a fortune in electricity and hardware.",
+      "Newer networks like Ethereum use Proof of Stake: validators lock up coins as a security deposit and get chosen to propose blocks; misbehave and you lose your deposit. Same goal — making honesty cheaper than cheating.",
+    ],
+    keyPoints: [
+      "Consensus = rules for agreeing on the next block, no boss needed",
+      "Proof of Work: race to solve a puzzle (Bitcoin)",
+      "Proof of Stake: lock a deposit, lose it if you cheat (Ethereum)",
+      "Both make attacking the network very expensive",
+    ],
+    teachScript:
+      "\"No teacher decides the next page. Instead, the class uses a rule everyone can check — like 'whoever solves this puzzle first writes the page, and we all verify it.' Cheating costs more than it earns.\"",
+    classroomPrompt:
+      "Mine a block in the Play Lab: students see the computer try nonce after nonce until the hash starts with 00.",
+    quiz: [
+      {
+        q: "What problem does consensus solve?",
+        options: [
+          "Storing photos",
+          "Agreeing on the next block without a central authority",
+          "Making coins valuable",
+          "Encrypting messages",
+        ],
+        answer: 1,
+        why: "With many copies of the ledger, the network needs fair rules to extend it.",
+      },
+      {
+        q: "In Proof of Work, miners compete to…",
+        options: [
+          "Guess passwords",
+          "Find a hash meeting a difficulty target",
+          "Buy the most coins",
+          "Write the longest block",
+        ],
+        answer: 1,
+        why: "They vary a nonce until the block hash starts with enough zeros.",
+      },
+      {
+        q: "In Proof of Stake, what keeps validators honest?",
+        options: [
+          "A security deposit they can lose",
+          "Electricity bills",
+          "A government licence",
+          "Their reputation only",
+        ],
+        answer: 0,
+        why: "Locked-up coins are slashed if a validator cheats.",
+      },
+    ],
+  },
+  {
+    id: "wallets-keys",
+    title: "Wallets, keys & signatures",
+    minutes: 4,
+    tagline: "Your key is your signature — and your responsibility",
+    story: [
+      "On a blockchain you don't have an account with a username and password. You have a pair of keys: a public key (like your bank account number — safe to share, people send funds to it) and a private key (like your signature plus PIN combined — never share it).",
+      "When you send a transaction, your wallet 'signs' it with your private key. Anyone can verify the signature matches your public key, proving it really came from you — without ever seeing your private key.",
+      "The flip side: lose your private key and nobody can reset it. There's no 'forgot password' on a blockchain. In our donation demo we use names for simplicity, but a real system would show wallet addresses and signatures.",
+    ],
+    keyPoints: [
+      "Public key/address = share freely, receives funds",
+      "Private key = secret; it signs transactions and proves ownership",
+      "Signatures can be verified by anyone, forged by no one",
+      "Lose the private key, lose access — no reset button",
+    ],
+    teachScript:
+      "\"Your public key is your house address — anyone can send you a parcel. Your private key is the only key to the front door. The blockchain checks your signature, not your name.\"",
+    classroomPrompt:
+      "Ask: \"Why is 'not your keys, not your coins' a famous saying?\" — because whoever holds the private key controls the funds.",
+    quiz: [
+      {
+        q: "Which key is safe to share publicly?",
+        options: ["Private key", "Public key / address", "Both", "Neither"],
+        answer: 1,
+        why: "People need your address to send you funds; your private key stays secret.",
+      },
+      {
+        q: "What does signing a transaction prove?",
+        options: [
+          "You are rich",
+          "The transaction came from the owner of the private key",
+          "The network is online",
+          "The amount is correct",
+        ],
+        answer: 1,
+        why: "Anyone can verify the signature against the public key.",
+      },
+      {
+        q: "You lose your private key. What happens?",
+        options: [
+          "The bank resets it",
+          "You email support",
+          "Access is lost — there is no reset",
+          "A new one is auto-generated for the same funds",
+        ],
+        answer: 2,
+        why: "Self-custody means full control and full responsibility.",
+      },
+    ],
+  },
+  {
+    id: "smart-contracts",
+    title: "Smart contracts",
+    minutes: 4,
+    tagline: "A vending machine for agreements",
+    story: [
+      "A smart contract is a program stored on the blockchain that runs automatically when conditions are met. Think of a vending machine: insert ₹20, press B4, chips fall out. No shopkeeper, no negotiation — the machine enforces the deal.",
+      "For donations, a smart contract could say: 'Release funds to the school only when the goal is reached; if the deadline passes first, refund every donor automatically.' The rules are public, and nobody — not even the organiser — can quietly change them afterwards.",
+      "That's the leap from 'a record of what happened' to 'rules that execute themselves'. Ethereum popularised smart contracts; most modern blockchains support them.",
+    ],
+    keyPoints: [
+      "Smart contract = self-executing program on the blockchain",
+      "Rules are public and can't be quietly changed",
+      "Great for escrow: release on condition, refund otherwise",
+      "No middleman needed to enforce the agreement",
+    ],
+    teachScript:
+      "\"A vending machine doesn't trust you and you don't trust it — the mechanism enforces the deal. A smart contract is a vending machine for money and rules.\"",
+    classroomPrompt:
+      "Design one together: 'If our class fund reaches ₹5,000 by Friday, buy the projector; else refund everyone.' What are the inputs and rules?",
+    quiz: [
+      {
+        q: "A smart contract is best described as…",
+        options: [
+          "A legal PDF",
+          "A program on the blockchain that executes when conditions are met",
+          "A faster bank",
+          "A type of coin",
+        ],
+        answer: 1,
+        why: "It automates an agreement with public, tamper-resistant rules.",
+      },
+      {
+        q: "In the donation example, what does the contract guarantee?",
+        options: [
+          "Donors get rich",
+          "Funds release only on the agreed condition, or donors are refunded",
+          "The goal is always reached",
+          "No fees ever",
+        ],
+        answer: 1,
+        why: "Escrow logic is enforced by code, not by trusting the organiser.",
+      },
+      {
+        q: "Why can't the organiser secretly change the rules later?",
+        options: [
+          "The code is on the blockchain — public and tamper-evident",
+          "Passwords",
+          "The police watch it",
+          "It is printed on paper",
+        ],
+        answer: 0,
+        why: "Deployed contract code is visible to all and hard to alter.",
+      },
+    ],
+  },
+  {
+    id: "public-private",
+    title: "Public, private & permissioned",
+    minutes: 3,
+    tagline: "Not every blockchain is Bitcoin",
+    story: [
+      "Public blockchains (Bitcoin, Ethereum) let anyone join, read, and verify. Maximum transparency, but slower and every transaction is visible to the world.",
+      "Private or permissioned blockchains restrict who can participate — for example, a group of banks or hospitals sharing records among themselves. Faster and more private, but you must trust the members who run it.",
+      "Choosing is a trade-off: how much openness do you need, and who must be kept out? A public donation tracker wants openness; a hospital network wants privacy. Our demo ledger behaves like a public one — every rupee visible to everyone.",
+    ],
+    keyPoints: [
+      "Public: anyone can read/verify (Bitcoin, Ethereum)",
+      "Permissioned: approved members only (banks, hospitals)",
+      "Trade-off: transparency vs privacy and speed",
+      "Pick based on who needs to trust whom",
+    ],
+    teachScript:
+      "\"A public blockchain is a noticeboard in the town square. A permissioned one is a staff-room board — only members see it, so you trust the members more.\"",
+    classroomPrompt:
+      "Ask students to classify: charity donations, medical records, land registry, exam marks — public or permissioned, and why?",
+    quiz: [
+      {
+        q: "On a public blockchain, who can verify transactions?",
+        options: ["Only miners", "Only the government", "Anyone", "Only account holders"],
+        answer: 2,
+        why: "Open verification is the defining feature of public chains.",
+      },
+      {
+        q: "Why might hospitals prefer a permissioned chain?",
+        options: [
+          "Privacy — patient data shouldn't be world-readable",
+          "It's more famous",
+          "Coins are cheaper",
+          "No computers needed",
+        ],
+        answer: 0,
+        why: "Restricted membership protects sensitive records.",
+      },
+      {
+        q: "The core trade-off is…",
+        options: [
+          "Colour vs size",
+          "Transparency vs privacy/speed",
+          "Old vs new",
+          "Free vs paid",
+        ],
+        answer: 1,
+        why: "More openness usually costs speed and privacy.",
+      },
+    ],
+  },
+  {
+    id: "real-world-limits",
+    title: "Real uses — and honest limits",
+    minutes: 4,
+    tagline: "Where blockchain helps, and where it doesn't",
+    story: [
+      "Blockchain shines when several parties who don't fully trust each other need one shared, tamper-evident record: donation transparency (our demo), supply chains tracking medicine from factory to pharmacy, land records, cross-border payments, and digital identity credentials.",
+      "It is not magic. It can't verify that a real-world event actually happened — if someone records '100 bags delivered' when only 50 arrived, the chain faithfully preserves a lie. This is the 'oracle problem': garbage in, gospel out. Bills, photos and audits still matter; the chain just makes them un-editable.",
+      "It's also slower and costlier than a normal database. If one trusted owner is fine, use a database. Reach for blockchain when shared trust is the actual problem.",
+    ],
+    keyPoints: [
+      "Best for: shared records among parties who don't fully trust each other",
+      "Oracle problem: the chain can't check real-world truth by itself",
+      "Slower/pricier than a database — use only when trust is the problem",
+      "Donations: chain + bills + audits = real transparency",
+    ],
+    teachScript:
+      "\"Blockchain is a truth-preserving machine, not a truth-creating one. It guarantees the record wasn't changed — humans still have to make sure the record was right when written.\"",
+    classroomPrompt:
+      "In the Donation Tracker, follow one donation to a spend and ask: what extra proof (bill photo, audit) would make you fully trust it?",
+    quiz: [
+      {
+        q: "The 'oracle problem' means…",
+        options: [
+          "Blockchains are slow",
+          "The chain can't verify real-world facts entered into it",
+          "Coins lose value",
+          "Miners disagree",
+        ],
+        answer: 1,
+        why: "A false entry is preserved perfectly — inputs still need checking.",
+      },
+      {
+        q: "When is a normal database the better choice?",
+        options: [
+          "When one trusted owner is fine",
+          "Never",
+          "Only for games",
+          "When data is important",
+        ],
+        answer: 0,
+        why: "Blockchain's cost buys shared trust; skip it if you don't need that.",
+      },
+      {
+        q: "For donation transparency, the chain alone proves…",
+        options: [
+          "The charity is honest",
+          "Records weren't altered after being written",
+          "Goods were delivered",
+          "Donors are happy",
+        ],
+        answer: 1,
+        why: "Tamper-evidence plus receipts and audits together build trust.",
+      },
+    ],
+  },
+];
+
+const GLOSSARY = [
+  { term: "Ledger", simple: "The record book of who gave/received what." },
+  { term: "Block", simple: "A batch of records sealed together with a fingerprint." },
+  { term: "Hash", simple: "A fingerprint for data; any change creates a new one." },
+  { term: "Genesis block", simple: "The very first block in a chain." },
+  { term: "Node", simple: "A computer holding a copy of the ledger and checking it." },
+  { term: "Consensus", simple: "The rules computers use to agree on the next block." },
+  { term: "Mining", simple: "Racing to find a valid hash in Proof of Work." },
+  { term: "Nonce", simple: "A number miners keep changing to hunt for a valid hash." },
+  { term: "Wallet", simple: "Software that holds your keys and signs transactions." },
+  { term: "Private key", simple: "Your secret signature; whoever has it controls the funds." },
+  { term: "Smart contract", simple: "A self-executing program with public rules on the chain." },
+  { term: "Gas / fee", simple: "The small payment for getting a transaction processed." },
+  { term: "Immutable", simple: "Practically impossible to change after the fact." },
+  { term: "Decentralised", simple: "No single owner; many participants share control." },
+];
+
+const FLASHCARDS = [
+  { front: "Blockchain in one line?", back: "A shared record book, copied to many computers, that nobody can secretly edit." },
+  { front: "What links blocks together?", back: "Each block stores the previous block's hash." },
+  { front: "Hash in one line?", back: "A one-way fingerprint: same input, same hash; tiny change, totally different hash." },
+  { front: "Proof of Work vs Stake?", back: "Work = race to solve a puzzle. Stake = lock a deposit, lose it if you cheat." },
+  { front: "Public vs private key?", back: "Public = address you share. Private = secret signature you never share." },
+  { front: "Smart contract analogy?", back: "A vending machine: conditions met → outcome happens automatically." },
+  { front: "Oracle problem?", back: "The chain preserves records perfectly — but can't check if they were true when written." },
+  { front: "When NOT to use blockchain?", back: "When one trusted owner is fine — a database is faster and cheaper." },
+];
+
+// ---- State (browser-only: localStorage, so this file works on GitHub Pages) ----
+const STORE_KEY = "blockchain-study-material-v1";
+const LEVELS = [
+  { xp: 0, title: "Curious Beginner" }, { xp: 100, title: "Block Explorer" },
+  { xp: 250, title: "Chain Builder" }, { xp: 450, title: "Hash Hunter" },
+  { xp: 700, title: "Consensus Captain" }, { xp: 1000, title: "Blockchain Teacher" },
+];
+function freshState() {
+  return {
+    progress: { xp: 0, completedLessons: [], quizBest: {}, labDone: false, streakDays: 0, lastActiveDate: "" },
+    campaigns: [], blocks: [], nextCampaignId: 1, nextBlockId: 1,
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return freshState();
+    const s = JSON.parse(raw);
+    if (!s || !s.progress || !Array.isArray(s.campaigns) || !Array.isArray(s.blocks)) return freshState();
+    return Object.assign(freshState(), s);
+  } catch (e) { return freshState(); }
+}
+let state = loadState();
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function todayLocal() {
+  const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+(function touchStreak() {
+  const today = todayLocal(), p = state.progress;
+  if (p.lastActiveDate === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const pad = (n) => String(n).padStart(2, "0");
+  const yStr = y.getFullYear() + "-" + pad(y.getMonth() + 1) + "-" + pad(y.getDate());
+  p.streakDays = p.lastActiveDate === yStr ? p.streakDays + 1 : 1;
+  p.lastActiveDate = today; save();
+})();
+
+// ---- Hashing: same fingerprint as the original app (two FNV-1a passes).
+// Real blockchains use SHA-256; this keeps the demo instant while showing
+// the same idea — change any field and the fingerprint changes. ----
+function labHash(input) {
+  const pass = (seed) => {
+    let h = seed >>> 0;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  };
+  return pass(0x811c9dc5) + pass(0x1000193 ^ 0x9e3779b9);
+}
+function blockHash(campaignId, idx, kind, actor, note, amountPaise, prevHash) {
+  return labHash([campaignId, idx, kind, actor, note, amountPaise, prevHash].join("|"));
+}
+function appendBlock(campaignId, kind, actor, note, amountPaise) {
+  const mine = state.blocks.filter((b) => b.campaignId === campaignId).sort((a, b) => a.idx - b.idx);
+  const last = mine[mine.length - 1];
+  const idx = last ? last.idx + 1 : 0;
+  const prevHash = last ? last.hash : "0000000000000000";
+  const block = {
+    id: state.nextBlockId++, campaignId, idx, kind, actor, note, amountPaise, prevHash,
+    hash: blockHash(campaignId, idx, kind, actor, note, amountPaise, prevHash),
+    createdAt: new Date().toISOString(),
+  };
+  state.blocks.push(block);
+  return block;
+}
+
+// ---- Helpers ----
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const inr = (paise) => "₹" + Math.round(Math.abs(paise) / 100).toLocaleString("en-IN");
+function levelFor(xp) {
+  let idx = 0;
+  LEVELS.forEach((l, i) => { if (xp >= l.xp) idx = i; });
+  return { level: idx + 1, title: LEVELS[idx].title, next: LEVELS[idx + 1], floor: LEVELS[idx].xp };
+}
+let toastTimer = null;
+function award(xp) {
+  if (xp > 0) {
+    state.progress.xp += xp;
+    const t = $("#xpToast");
+    t.textContent = "+" + xp + " XP";
+    t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1400);
+  }
+  save();
+}
+
+// ---- UI state ----
+let tab = "learn";
+let openLessonId = null, quizAnswers = [], quizSubmitted = false;
+let selectedCampaignId = null, showCreate = false, followId = null, verifyMsg = null;
+let donateMsg = null, spendMsg = null, createError = "";
+let cardIdx = 0, cardFlipped = false, confirmReset = false, confirmErase = false;
+
+const ICONS = {
+  learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
+  donate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>',
+  teach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>',
+};
+
+function renderHeader() {
+  const p = state.progress, lvl = levelFor(p.xp);
+  const pct = lvl.next ? Math.min(100, Math.round(((p.xp - lvl.floor) / (lvl.next.xp - lvl.floor)) * 100)) : 100;
+  const quizPerfect = Object.values(p.quizBest).some((v) => v >= 3);
+  const donations = state.blocks.filter((b) => b.kind === "donation").length;
+  const badges = [
+    ["First Steps", p.completedLessons.length >= 1], ["Quiz Ace", quizPerfect],
+    ["Chain Breaker", p.labDone], ["Kind Heart", donations >= 1],
+    ["Halfway Hero", p.completedLessons.length >= 4],
+    ["Blockchain Teacher", p.completedLessons.length >= LESSONS.length],
+  ];
+  $("#appHeader").innerHTML =
+    '<div class="hero"><div class="hero-top"><div>' +
+    '<h1 class="font-display">Level ' + lvl.level + " · " + esc(lvl.title) + "</h1>" +
+    '<p class="sub">' + p.completedLessons.length + "/" + LESSONS.length + " lessons done" +
+    (lvl.next ? " · " + (lvl.next.xp - p.xp) + " XP to Level " + (lvl.level + 1) : " · max level!") + "</p></div>" +
+    '<div class="hero-side"><span class="xp-pill font-display">★ ' + p.xp + ' XP</span>' +
+    '<span class="streak">◆ ' + p.streakDays + "-day streak</span></div></div>" +
+    '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to next level: ' + pct + '%"><div style="width:' + pct + '%"></div></div>' +
+    '<ul class="badges" aria-label="Badges">' +
+    badges.map(([label, earned]) =>
+      '<li class="' + (earned ? "earned" : "") + '" title="' + (earned ? "Badge earned: " : "Badge locked: ") + esc(label) + '">' + esc(label) + "</li>"
+    ).join("") + "</ul></div>";
+}
+
+function renderNav() {
+  const tabs = [["learn", "Learn"], ["lab", "Play Lab"], ["donate", "Donations"], ["teach", "Teach"]];
+  $("#tabNav").innerHTML = tabs.map(([id, label]) =>
+    '<button type="button" data-tab="' + id + '" class="' + (tab === id ? "on" : "") + '"' +
+    (tab === id ? ' aria-current="page"' : "") + ">" + ICONS[id] + label + "</button>"
+  ).join("");
+  $$("#tabNav button").forEach((b) => b.addEventListener("click", () => {
+    tab = b.dataset.tab; window.scrollTo(0, 0); render();
+  }));
+}
+
+function render() {
+  renderHeader(); renderNav();
+  if (tab === "learn") renderLearn();
+  else if (tab === "lab") renderLab();
+  else if (tab === "donate") renderDonate();
+  else renderTeach();
+}
+
+// ---- Learn ----
+function renderLearn() {
+  const main = $("#tabContent");
+  const lesson = LESSONS.find((l) => l.id === openLessonId);
+  if (lesson) return renderLesson(lesson);
+  const done = new Set(state.progress.completedLessons);
+  const next = LESSONS.find((l) => !done.has(l.id));
+  let html = '<section><h2 class="page font-display">Learn blockchain fast, teach it simply.</h2>' +
+    '<p class="dim" style="margin-top:4px">Eight bite-size lessons in plain English. Finish a lesson (+40 XP), ace its quiz (+15 XP per correct answer), then prove it in the Play Lab and the donation tracker.</p>';
+  if (next) {
+    html += '<button type="button" class="continue" id="continueBtn"><span style="font-size:26px" aria-hidden="true">▶</span>' +
+      '<span class="grow"><span class="k">Continue your quest</span><span class="t font-display">' + esc(next.title) + "</span></span>" +
+      "<span>" + next.minutes + " min</span></button>";
+  } else {
+    html += '<div class="pill-note ok pop" style="margin-top:16px">All lessons complete — you\'re ready to teach. Try the donation tracker with your class.</div>';
+  }
+  html += '<ol class="lesson-list">' + LESSONS.map((l, i) => {
+    const isDone = done.has(l.id), best = state.progress.quizBest[l.id];
+    const locked = i > 0 && !done.has(LESSONS[i - 1].id) && !isDone;
+    return '<li><button type="button" class="lesson' + (locked ? " locked" : "") + '" data-lesson="' + l.id + '"' +
+      (locked ? " disabled" : "") +
+      ' aria-label="' + esc(l.title) + (isDone ? ", completed" : locked ? ", locked — finish the previous lesson first" : "") + '">' +
+      '<span class="num font-display' + (isDone ? " done" : "") + '">' + (isDone ? "✓" : locked ? "✕" : i + 1) + "</span>" +
+      '<span class="grow"><span class="t font-display">' + esc(l.title) + '</span><span class="tag">' + esc(l.tagline) + "</span>" +
+      '<span class="meta">' + l.minutes + " min · +40 XP" +
+      (best !== undefined ? " · quiz best " + best + "/3" : "") +
+      (locked ? " · finish previous lesson to unlock" : "") + "</span></span>" +
+      '<span class="chev" aria-hidden="true">›</span></button></li>';
+  }).join("") + "</ol>";
+  html += '<button type="button" class="donate-cta" id="goDonate"><span style="font-size:26px;color:var(--accent)" aria-hidden="true">♥</span>' +
+    '<span><span class="font-display" style="display:block;font-size:18px;font-weight:800">See it in action: Donation Tracker</span>' +
+    '<span class="small dim">Follow every rupee from donor to school kit on a live hash-chained ledger.</span></span></button></section>';
+  main.innerHTML = html;
+  const cb = $("#continueBtn");
+  if (cb) cb.addEventListener("click", () => openLesson(next.id));
+  $$("[data-lesson]", main).forEach((b) => b.addEventListener("click", () => openLesson(b.dataset.lesson)));
+  $("#goDonate").addEventListener("click", () => { tab = "donate"; window.scrollTo(0, 0); render(); });
+}
+function openLesson(id) {
+  openLessonId = id;
+  const lesson = LESSONS.find((l) => l.id === id);
+  quizAnswers = lesson.quiz.map(() => null);
+  quizSubmitted = false;
+  window.scrollTo(0, 0); render();
+}
+
+function renderLesson(lesson) {
+  const main = $("#tabContent");
+  const isDone = state.progress.completedLessons.includes(lesson.id);
+  const best = state.progress.quizBest[lesson.id];
+  let html = '<section><button type="button" class="link-btn" id="backBtn">← All lessons</button>' +
+    '<h2 class="page font-display" style="margin-top:4px">' + esc(lesson.title) + "</h2>" +
+    '<p class="dim">' + esc(lesson.tagline) + " · " + lesson.minutes + " min read</p>" +
+    '<div class="story">' + lesson.story.map((para) => "<p>" + esc(para) + "</p>").join("") + "</div>" +
+    '<div class="alt" style="margin-top:20px"><h3 class="font-display" style="font-size:18px">Remember these</h3>' +
+    '<ul class="keypoints">' + lesson.keyPoints.map((k) => "<li>" + esc(k) + "</li>").join("") + "</ul></div>" +
+    '<div class="card" style="margin-top:16px"><h3 class="font-display" style="font-size:18px">Say this in class</h3>' +
+    '<p style="margin-top:4px"><em>' + esc(lesson.teachScript) + "</em></p>" +
+    '<p class="small dim" style="margin-top:8px">' + esc(lesson.classroomPrompt) + "</p></div>";
+  if (!isDone) {
+    html += '<button type="button" class="btn btn-block font-display" id="claimBtn" style="margin-top:20px">I got it — claim +40 XP</button>';
+  } else {
+    html += '<p class="msg-ok" style="margin-top:20px;font-size:16px">✓ Lesson complete. Now test yourself below.</p>';
+  }
+  // Quiz
+  const correctCount = lesson.quiz.filter((q, i) => quizAnswers[i] === q.answer).length;
+  const allAnswered = quizAnswers.every((a) => a !== null);
+  html += '<div style="margin-top:28px" aria-label="Quiz for ' + esc(lesson.title) + '">' +
+    '<h3 class="font-display" style="font-size:24px">Quick quiz' +
+    (best !== undefined ? ' <span class="small dim">(best ' + best + "/3)</span>" : "") + "</h3>";
+  lesson.quiz.forEach((q, qi) => {
+    html += '<fieldset class="quiz-q"><legend class="font-display">' + (qi + 1) + ". " + esc(q.q) + "</legend><div>";
+    q.options.forEach((option, oi) => {
+      const chosen = quizAnswers[qi] === oi, isRight = oi === q.answer;
+      let cls = "opt";
+      if (quizSubmitted && isRight) cls += " right";
+      else if (quizSubmitted && chosen && !isRight) cls += " wrong shake";
+      else if (chosen) cls += " chosen";
+      html += '<button type="button" class="' + cls + '" data-q="' + qi + '" data-o="' + oi + '" aria-pressed="' + chosen + '"' +
+        (quizSubmitted ? " disabled" : "") + ">" +
+        (quizSubmitted && isRight ? '<span class="green" aria-hidden="true">✓</span>' : "") +
+        (quizSubmitted && chosen && !isRight ? '<span class="coral" aria-hidden="true">✗</span>' : "") +
+        esc(option) + "</button>";
+    });
+    html += "</div>" + (quizSubmitted ? '<p class="small dim" style="margin-top:8px">' + esc(q.why) + "</p>" : "") + "</fieldset>";
+  });
+  if (!quizSubmitted) {
+    html += '<button type="button" class="btn btn-gold btn-block font-display" id="checkQuiz" style="margin-top:16px"' +
+      (allAnswered ? "" : " disabled") + ">" + (allAnswered ? "Check my answers" : "Answer all 3 to check") + "</button>";
+  } else {
+    html += '<div class="alt pop" style="margin-top:16px;text-align:center">' +
+      '<p class="font-display" style="font-size:20px;font-weight:800">' +
+      (correctCount === 3 ? "Perfect score!" : correctCount === 2 ? "Great job!" : "Good try — review and retry!") + "</p>" +
+      '<p class="dim">You got ' + correctCount + "/3 correct.</p>" +
+      '<button type="button" class="link-btn" id="retryQuiz">↻ Retry quiz</button></div>';
+  }
+  html += "</div></section>";
+  main.innerHTML = html;
+  $("#backBtn").addEventListener("click", () => { openLessonId = null; window.scrollTo(0, 0); render(); });
+  const claim = $("#claimBtn");
+  if (claim) claim.addEventListener("click", () => {
+    if (!state.progress.completedLessons.includes(lesson.id)) {
+      state.progress.completedLessons.push(lesson.id);
+      award(40);
+    }
+    render();
+  });
+  $$(".opt", main).forEach((b) => b.addEventListener("click", () => {
+    quizAnswers[Number(b.dataset.q)] = Number(b.dataset.o);
+    renderLesson(lesson);
+  }));
+  const check = $("#checkQuiz");
+  if (check) check.addEventListener("click", () => {
+    quizSubmitted = true;
+    const prevBest = state.progress.quizBest[lesson.id] || 0;
+    if (correctCount > prevBest) {
+      state.progress.quizBest[lesson.id] = correctCount;
+      award((correctCount - prevBest) * 15);
+    }
+    render();
+  });
+  const retry = $("#retryQuiz");
+  if (retry) retry.addEventListener("click", () => {
+    quizAnswers = lesson.quiz.map(() => null); quizSubmitted = false; renderLesson(lesson);
+  });
+}
+
+// ---- Play Lab ----
+let labChain = null, labTampered = false, labRepaired = false;
+let mineNonce = 0, mining = false, mined = false, hashInputVal = "Priya donated ₹500";
+function makeLabChain() {
+  const seeds = [{ donor: "Priya", amount: "500" }, { donor: "Rahul", amount: "250" }, { donor: "Meera", amount: "1000" }];
+  let prev = "0000000000000000";
+  return seeds.map((s, i) => {
+    const hash = labHash(i + "|" + s.donor + "|" + s.amount + "|" + prev);
+    const block = { donor: s.donor, amount: s.amount, prevHash: prev, hash };
+    prev = hash; return block;
+  });
+}
+function labValidity() {
+  const validity = [];
+  labChain.forEach((b, i) => {
+    const recomputed = labHash(i + "|" + b.donor + "|" + b.amount + "|" + b.prevHash);
+    const linkOk = i === 0 || b.prevHash === labChain[i - 1].hash;
+    validity.push(recomputed === b.hash && linkOk && (i === 0 || validity[i - 1] === true));
+  });
+  return validity;
+}
+function maybeCompleteLab() {
+  if (labRepaired && mined && !state.progress.labDone) {
+    state.progress.labDone = true;
+    award(50);
+    renderHeader();
+    const note = $("#labDoneNote");
+    if (note) note.textContent = "Lab complete — Chain Breaker badge earned. +50 XP!";
+  }
+}
+function renderLab() {
+  if (!labChain) labChain = makeLabChain();
+  const main = $("#tabContent");
+  const validity = labValidity();
+  const chainOk = validity.every(Boolean);
+  const check = (done, label) =>
+    '<li><span class="dot' + (done ? " done" : "") + '" aria-hidden="true">' + (done ? "✓" : "") + "</span>" + label + "</li>";
+  let html = '<section class="stack"><div><h2 class="page font-display">Play Lab</h2>' +
+    '<p class="dim">Break things safely. Tamper with a block, watch the chain scream, then mine your way back. Finish both challenges for +50 XP and the Chain Breaker badge.</p>' +
+    '<ul class="check-list" id="labChecks">' +
+    check(labRepaired, "Tamper with a block, then repair the chain") +
+    check(mined, "Mine a block (find a hash starting with 00)") + "</ul>" +
+    '<p class="msg-ok" id="labDoneNote" style="margin-top:8px">' +
+    (state.progress.labDone ? "Lab complete — Chain Breaker badge earned." : "") + "</p></div>";
+
+  html += '<div class="card"><h3 class="font-display" style="font-size:20px"># 1 · Fingerprint machine</h3>' +
+    '<p class="small dim" style="margin-top:4px">Type anything. Change one letter and watch the fingerprint change completely.</p>' +
+    '<label class="f" for="hash-input" style="margin-top:12px">Text to fingerprint</label>' +
+    '<input id="hash-input" type="text" aria-label="Text to fingerprint" value="' + esc(hashInputVal) + '" />' +
+    '<p class="hash-out mono tabular" id="hashOut" aria-live="polite">' + labHash(hashInputVal) + "</p></div>";
+
+  html += '<div class="card"><h3 class="font-display" style="font-size:20px">2 · Tamper with the chain</h3>' +
+    '<p class="small dim" style="margin-top:4px">Try the classic fraud: quietly change Priya\'s ₹500 to ₹5000. See what happens to the blocks after it.</p><div style="margin-top:12px" id="labBlocks">';
+  labChain.forEach((b, i) => {
+    if (i > 0) html += '<div class="link-line' + (validity[i] ? "" : " broken") + '" data-link="' + i + '" aria-hidden="true"></div>';
+    html += '<div class="lab-block' + (validity[i] ? "" : " broken") + '" data-block="' + i + '">' +
+      '<p class="head font-display"><span>Block #' + i + '</span><span data-valid="' + i + '" class="' + (validity[i] ? "green" : "coral") + '">' +
+      (validity[i] ? "✓ valid" : "✗ broken") + "</span></p>" +
+      '<div class="lab-grid"><div><label for="lab-donor-' + i + '">Donor</label>' +
+      '<input id="lab-donor-' + i + '" type="text" aria-label="Block ' + i + ' donor" data-field="donor" data-i="' + i + '" value="' + esc(b.donor) + '" /></div>' +
+      '<div><label for="lab-amount-' + i + '">Amount ₹</label>' +
+      '<input id="lab-amount-' + i + '" type="text" inputmode="numeric" aria-label="Block ' + i + ' amount in rupees" data-field="amount" data-i="' + i + '" value="' + esc(b.amount) + '" class="tabular" /></div></div>' +
+      '<p class="hash-lines mono tabular" data-hashes="' + i + '">prev: ' + b.prevHash.slice(0, 12) + "…<br>hash: " + b.hash.slice(0, 12) + "…</p></div>";
+  });
+  html += '</div><p aria-live="polite" id="chainMsg" class="' + (chainOk ? "green" : "coral") + '" style="margin-top:12px;font-weight:600">' +
+    chainMessage(chainOk) + "</p>" +
+    '<div class="row"><button type="button" class="btn" id="repairBtn"' + (chainOk ? " disabled" : "") + ">Re-mine &amp; repair chain</button>" +
+    '<button type="button" class="btn btn-ghost" id="resetLabBtn">↻ Reset blocks</button></div></div>';
+
+  html += '<div class="card"><h3 class="font-display" style="font-size:20px">3 · Mine a block</h3>' +
+    '<p class="small dim" style="margin-top:4px">Proof of Work in miniature: keep changing a number (the nonce) until the hash starts with <strong>00</strong>. Real Bitcoin demands many more zeros — that\'s why it burns so much electricity.</p>' +
+    '<p class="hash-out mono tabular" id="mineOut" aria-live="polite">nonce: ' + mineNonce + "<br>hash: " + labHash("mine|" + mineNonce) + "</p>" +
+    '<div class="row"><button type="button" class="btn btn-gold font-display" id="mineBtn" style="font-size:18px"' + (mining ? " disabled" : "") + ">" +
+    (mining ? "Mining…" : mined ? "Mine again" : "Start mining") + "</button></div>" +
+    '<p class="msg-ok pop" id="minedNote" style="margin-top:8px">' +
+    (mined && !mining ? "Found it at nonce " + mineNonce + "! Checking was instant — finding it took the work. That asymmetry is the heart of Proof of Work." : "") +
+    "</p></div></section>";
+  main.innerHTML = html;
+
+  $("#hash-input").addEventListener("input", (e) => {
+    hashInputVal = e.target.value;
+    $("#hashOut").textContent = labHash(hashInputVal);
+  });
+  $$("#labBlocks input", main).forEach((input) => input.addEventListener("input", () => {
+    labChain[Number(input.dataset.i)][input.dataset.field] = input.value;
+    labTampered = true;
+    refreshLabChain();
+  }));
+  $("#repairBtn").addEventListener("click", () => {
+    let prevHash = "0000000000000000";
+    labChain = labChain.map((b, i) => {
+      const hash = labHash(i + "|" + b.donor + "|" + b.amount + "|" + prevHash);
+      const next = { donor: b.donor, amount: b.amount, prevHash, hash };
+      prevHash = hash; return next;
+    });
+    labRepaired = true;
+    renderLab(); maybeCompleteLab();
+  });
+  $("#resetLabBtn").addEventListener("click", () => {
+    labChain = makeLabChain(); labTampered = false; renderLab();
+  });
+  $("#mineBtn").addEventListener("click", mine);
+}
+function chainMessage(chainOk) {
+  if (chainOk) return labTampered
+    ? "Chain repaired — every fingerprint matches again. In a real network you'd have to redo this work faster than everyone else combined."
+    : "Chain is intact. Now try editing an amount above.";
+  return "Chain broken! The edited block's fingerprint changed, so the next block's link no longer matches. That's how tampering gets caught.";
+}
+function refreshLabChain() {
+  const validity = labValidity(), chainOk = validity.every(Boolean);
+  labChain.forEach((b, i) => {
+    const card = $('[data-block="' + i + '"]');
+    if (card) card.classList.toggle("broken", !validity[i]);
+    const label = $('[data-valid="' + i + '"]');
+    if (label) { label.textContent = validity[i] ? "✓ valid" : "✗ broken"; label.className = validity[i] ? "green" : "coral"; }
+    const link = $('[data-link="' + i + '"]');
+    if (link) link.classList.toggle("broken", !validity[i]);
+  });
+  const msg = $("#chainMsg");
+  if (msg) { msg.textContent = chainMessage(chainOk); msg.className = chainOk ? "green" : "coral"; msg.style.cssText = "margin-top:12px;font-weight:600"; }
+  const repair = $("#repairBtn");
+  if (repair) repair.disabled = chainOk;
+}
+function mine() {
+  if (mining) return;
+  mining = true; mined = false;
+  const btn = $("#mineBtn"), out = $("#mineOut"), note = $("#minedNote");
+  if (btn) { btn.disabled = true; btn.textContent = "Mining…"; }
+  if (note) note.textContent = "";
+  let n = 0;
+  const step = () => {
+    for (let k = 0; k < 40; k++) {
+      if (labHash("mine|" + n).startsWith("00")) {
+        mineNonce = n; mining = false; mined = true;
+        if (out) out.innerHTML = "nonce: " + n + "<br>hash: " + labHash("mine|" + n);
+        if (btn) { btn.disabled = false; btn.textContent = "Mine again"; }
+        if (note) note.textContent = "Found it at nonce " + n + "! Checking was instant — finding it took the work. That asymmetry is the heart of Proof of Work.";
+        const checks = $("#labChecks");
+        if (checks) checks.children[1].innerHTML = '<span class="dot done" aria-hidden="true">✓</span>Mine a block (find a hash starting with 00)';
+        maybeCompleteLab();
+        return;
+      }
+      n++;
+    }
+    mineNonce = n;
+    if (out) out.innerHTML = "nonce: " + n + "<br>hash: " + labHash("mine|" + n);
+    setTimeout(step, 30);
+  };
+  step();
+}
+
+// ---- Donation Tracker ----
+function campaignBlocks(id) {
+  return state.blocks.filter((b) => b.campaignId === id).sort((a, b) => a.idx - b.idx);
+}
+function loadDemoCampaign() {
+  const existing = state.campaigns.find((c) => c.isDemo);
+  if (existing) { selectedCampaignId = existing.id; return; }
+  const campaign = {
+    id: state.nextCampaignId++, title: "School Kits for 100 Kids",
+    cause: "Demo campaign — notebooks, bags and shoes for a village school",
+    goalPaise: 50000 * 100, isDemo: true, createdAt: new Date().toISOString(),
+  };
+  state.campaigns.push(campaign);
+  const entries = [
+    ["genesis", "Campaign created", "Goal ₹50,000 — demo campaign, sample data", 0],
+    ["donation", "Priya Sharma", "For the kids' school kits", 5000 * 100],
+    ["donation", "Rahul Verma", "Happy to help", 2500 * 100],
+    ["donation", "Anonymous", "Keep it transparent!", 11000 * 100],
+    ["spend", "City Stationers", "200 notebooks + 100 pencil boxes (bill #1042)", -6200 * 100],
+    ["donation", "Meera Nair", "From our office collection", 7500 * 100],
+    ["spend", "Bagwala Stores", "100 school bags (bill #221)", -14800 * 100],
+    ["donation", "Arjun Patel", "Birthday donation", 1001 * 100],
+  ];
+  entries.forEach(([kind, actor, note, amount]) => appendBlock(campaign.id, kind, actor, note, amount));
+  selectedCampaignId = campaign.id;
+  save();
+}
+
+function renderDonate() {
+  const main = $("#tabContent");
+  const campaign = state.campaigns.find((c) => c.id === selectedCampaignId) || state.campaigns[0] || null;
+  let html = '<section><h2 class="page font-display">Donation Tracker</h2>' +
+    '<p class="dim">Every donation and every spend is a block in a hash-chained ledger. Anyone can re-verify the whole chain — that\'s the transparency promise, live.</p>';
+
+  if (state.campaigns.length === 0 && !showCreate) {
+    html += '<div class="card empty"><div class="big" aria-hidden="true">♥</div>' +
+      '<p class="font-display" style="font-size:20px;font-weight:800;margin-top:8px">No campaigns yet</p>' +
+      '<p class="small dim" style="margin-top:4px">Load the demo to explore a working ledger instantly, or create your own campaign for class.</p>' +
+      '<div class="empty-btns"><button type="button" class="btn btn-gold font-display" id="loadDemo" style="font-size:18px">Load demo campaign</button>' +
+      '<button type="button" class="btn font-display" id="showCreate" style="font-size:18px">Create my campaign</button></div></div>';
+  }
+
+  if (showCreate) {
+    html += '<form class="card stack" id="createForm" style="margin-top:16px">' +
+      '<h3 class="font-display" style="font-size:20px">New campaign (+20 XP)</h3>' +
+      '<div><label class="f" for="campaign-title">Campaign title</label>' +
+      '<input id="campaign-title" type="text" aria-label="Campaign title" maxlength="80" placeholder="e.g. Library Books for Class 8" /></div>' +
+      '<div><label class="f" for="campaign-cause">What will the money do?</label>' +
+      '<input id="campaign-cause" type="text" aria-label="What will the money do?" maxlength="160" placeholder="e.g. 200 story books for the school library" /></div>' +
+      '<div><label class="f" for="campaign-goal">Goal (₹)</label>' +
+      '<input id="campaign-goal" type="text" aria-label="Goal in rupees" inputmode="numeric" class="tabular" value="25000" /></div>' +
+      (createError ? '<p class="msg-err" role="alert">' + esc(createError) + "</p>" : "") +
+      '<div class="row" style="margin-top:0"><button type="submit" class="btn font-display" style="flex:1;font-size:18px">Create &amp; write genesis block</button>' +
+      '<button type="button" class="btn btn-ghost" id="cancelCreate">Cancel</button></div></form>';
+  }
+
+  if (state.campaigns.length > 0) {
+    html += '<div class="chips" role="group" aria-label="Choose campaign">' +
+      state.campaigns.map((c) =>
+        '<button type="button" class="chip' + (campaign && campaign.id === c.id ? " on" : "") + '" data-campaign="' + c.id +
+        '" aria-pressed="' + (campaign && campaign.id === c.id) + '">' + esc(c.title) + (c.isDemo ? " (demo)" : "") + "</button>"
+      ).join("") +
+      (showCreate ? "" : '<button type="button" class="chip dashed" id="showCreate2">+ New campaign</button>') + "</div>";
+    if (campaign) html += campaignHtml(campaign);
+  }
+  html += "</section>";
+  main.innerHTML = html;
+
+  const demo = $("#loadDemo");
+  if (demo) demo.addEventListener("click", () => { loadDemoCampaign(); render(); });
+  ["showCreate", "showCreate2"].forEach((id) => {
+    const b = document.getElementById(id);
+    if (b) b.addEventListener("click", () => { showCreate = true; createError = ""; renderDonate(); });
+  });
+  const cancel = $("#cancelCreate");
+  if (cancel) cancel.addEventListener("click", () => { showCreate = false; renderDonate(); });
+  const form = $("#createForm");
+  if (form) form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = $("#campaign-title").value.trim(), cause = $("#campaign-cause").value.trim();
+    const goal = Number($("#campaign-goal").value);
+    if (!title || !cause || !(goal >= 100)) {
+      createError = "Give it a title, a cause, and a goal of at least ₹100.";
+      renderDonate(); return;
+    }
+    const c = { id: state.nextCampaignId++, title, cause, goalPaise: Math.round(goal) * 100, isDemo: false, createdAt: new Date().toISOString() };
+    state.campaigns.push(c);
+    appendBlock(c.id, "genesis", "Campaign created", "Goal ₹" + Math.round(goal).toLocaleString("en-IN") + " — " + cause, 0);
+    selectedCampaignId = c.id; showCreate = false; createError = "";
+    verifyMsg = null; followId = null;
+    award(20); render();
+  });
+  $$("[data-campaign]", main).forEach((b) => b.addEventListener("click", () => {
+    selectedCampaignId = Number(b.dataset.campaign);
+    verifyMsg = null; followId = null; donateMsg = null; spendMsg = null;
+    renderDonate();
+  }));
+  if (campaign && state.campaigns.length > 0) bindCampaign(campaign);
+}
+
+function campaignHtml(campaign) {
+  const blocks = campaignBlocks(campaign.id);
+  const raised = blocks.filter((b) => b.kind === "donation").reduce((s, b) => s + b.amountPaise, 0);
+  const spent = blocks.filter((b) => b.kind === "spend").reduce((s, b) => s - b.amountPaise, 0);
+  const balance = raised - spent;
+  const goalPct = Math.min(100, Math.round((raised / campaign.goalPaise) * 100));
+  let html = '<div class="campaign-head"><h3 class="font-display" style="font-size:24px">' + esc(campaign.title) + "</h3>" +
+    '<p class="small" style="opacity:.88">' + esc(campaign.cause) + "</p>" +
+    '<div class="stats tabular">' +
+    '<div><p class="k">Raised</p><p class="v font-display">' + inr(raised) + "</p></div>" +
+    '<div><p class="k">Spent</p><p class="v font-display">' + inr(spent) + "</p></div>" +
+    '<div><p class="k">In pool</p><p class="v font-display">' + inr(balance) + "</p></div></div>" +
+    '<div class="bar" role="progressbar" aria-valuenow="' + goalPct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
+    goalPct + "% of " + inr(campaign.goalPaise) + ' goal raised"><div style="width:' + goalPct + '%"></div></div>' +
+    '<p class="small" style="margin-top:4px;opacity:.88">' + goalPct + "% of " + inr(campaign.goalPaise) + " goal</p></div>";
+
+  html += '<div class="forms">' +
+    '<form class="card stack" id="donateForm"><h3 class="font-display" style="font-size:20px"><span class="green">♥</span> Donate (+10 XP)</h3>' +
+    '<div><label class="f" for="donor-name">Donor name</label>' +
+    '<input id="donor-name" type="text" aria-label="Donor name" maxlength="60" placeholder="e.g. Priya Sharma" /></div>' +
+    '<div class="quick" role="group" aria-label="Quick amounts">' +
+    [100, 500, 1000, 5000].map((v) =>
+      '<button type="button" class="tabular' + (v === 500 ? " on" : "") + '" data-quick="' + v + '" aria-pressed="' + (v === 500) + '">₹' + v.toLocaleString("en-IN") + "</button>"
+    ).join("") + "</div>" +
+    '<div><label class="f" for="donate-amount">Amount (₹)</label>' +
+    '<input id="donate-amount" type="text" aria-label="Donation amount in rupees" inputmode="numeric" class="tabular" value="500" /></div>' +
+    '<div><label class="f" for="donate-note">Note (optional)</label>' +
+    '<input id="donate-note" type="text" aria-label="Donation note" maxlength="140" placeholder="e.g. For the school kits" /></div>' +
+    (donateMsg ? '<p class="' + (donateMsg.ok ? "msg-ok" : "msg-err") + '" role="status">' + esc(donateMsg.text) + "</p>" : "") +
+    '<button type="submit" class="btn btn-green btn-block font-display">Donate &amp; add block</button></form>' +
+
+    '<form class="card stack" id="spendForm"><h3 class="font-display" style="font-size:20px"><span class="coral">▣</span> Record a spend (+10 XP)</h3>' +
+    '<p class="small dim">Pool balance: <strong class="tabular" style="color:var(--text)">' + inr(balance) + "</strong> — the ledger refuses spends beyond it.</p>" +
+    '<div><label class="f" for="spend-paidto">Paid to</label>' +
+    '<input id="spend-paidto" type="text" aria-label="Paid to" maxlength="60" placeholder="e.g. City Stationers" /></div>' +
+    '<div><label class="f" for="spend-purpose">What for? (include bill no.)</label>' +
+    '<input id="spend-purpose" type="text" aria-label="Spend purpose" maxlength="140" placeholder="e.g. 100 notebooks (bill #1042)" /></div>' +
+    '<div><label class="f" for="spend-amount">Amount (₹)</label>' +
+    '<input id="spend-amount" type="text" aria-label="Spend amount in rupees" inputmode="numeric" class="tabular" placeholder="e.g. 2000" /></div>' +
+    (spendMsg ? '<p class="' + (spendMsg.ok ? "msg-ok" : "msg-err") + '" role="status">' + esc(spendMsg.text) + "</p>" : "") +
+    '<button type="submit" class="btn btn-block font-display">Record spend on chain</button></form></div>';
+
+  html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px">' +
+    '<h3 class="font-display" style="font-size:24px;flex:1">The ledger chain</h3>' +
+    '<button type="button" class="btn btn-gold font-display" id="verifyBtn">Verify the chain (+15 XP)</button></div>' +
+    (verifyMsg ? '<p role="status" class="pill-note pop ' + (verifyMsg.ok ? "ok" : "bad") + '" style="margin-top:8px">' + esc(verifyMsg.text) + "</p>" : "") +
+    '<p class="small dim" style="margin-top:4px">Tap “Follow” on any donation to trace exactly which spends its rupees funded (oldest money is spent first).</p>' +
+    '<ol class="ledger">';
+  blocks.forEach((b, i) => {
+    if (i > 0) html += '<li aria-hidden="true"><div class="link-line"></div></li>';
+    const isDonation = b.kind === "donation", isSpend = b.kind === "spend";
+    html += '<li><div class="card block-card">' +
+      '<span class="block-icon ' + (isDonation ? "bi-don" : isSpend ? "bi-spend" : "bi-gen") + '" aria-hidden="true">' +
+      (isDonation ? "₹" : isSpend ? "▣" : "#") + "</span>" +
+      '<div class="grow"><p class="t font-display">#' + b.idx + " · " + esc(b.actor) + "</p>" +
+      '<p class="small dim">' + esc(b.note) + "</p>" +
+      '<p class="hash-small mono tabular">prev ' + b.prevHash.slice(0, 10) + "… → hash " + b.hash.slice(0, 10) + "…</p></div>" +
+      '<div style="flex-shrink:0;text-align:right">' +
+      (b.kind !== "genesis"
+        ? '<p class="amt font-display tabular ' + (isDonation ? "green" : "coral") + '">' + (isDonation ? "+" : "−") + inr(b.amountPaise) + "</p>"
+        : "") +
+      '<p class="dim" style="font-size:12px">' +
+      new Date(b.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + "</p>" +
+      (isDonation
+        ? '<button type="button" class="follow-btn" data-follow="' + b.id + '" aria-expanded="' + (followId === b.id) + '">' +
+          (followId === b.id ? "Hide journey" : "Follow ₹") + "</button>"
+        : "") +
+      "</div></div>" +
+      (followId === b.id && isDonation ? journeyHtml(blocks, b) : "") + "</li>";
+  });
+  html += "</ol>";
+  return html;
+}
+
+function journeyHtml(blocks, donation) {
+  // FIFO: spends consume the oldest donations first.
+  const queue = [], allocations = [];
+  for (const b of blocks) {
+    if (b.kind === "donation") queue.push({ id: b.id, remaining: b.amountPaise });
+    else if (b.kind === "spend") {
+      let need = -b.amountPaise;
+      while (need > 0 && queue.length > 0) {
+        const head = queue[0], take = Math.min(head.remaining, need);
+        if (head.id === donation.id && take > 0) allocations.push({ spend: b, amount: take });
+        head.remaining -= take; need -= take;
+        if (head.remaining === 0) queue.shift();
+      }
+    }
+  }
+  const mine = queue.find((q) => q.id === donation.id);
+  const stillInPool = mine ? mine.remaining : 0;
+  let html = '<div class="journey pop" role="status"><p class="font-display" style="font-weight:800">Journey of ' +
+    esc(donation.actor) + "'s " + inr(donation.amountPaise) + "</p>";
+  if (allocations.length === 0) {
+    html += '<p class="small" style="margin-top:4px">Still sitting in the pool, untouched — it will fund the next spend.</p>';
+  }
+  html += "<ul>" + allocations.map(({ spend, amount }) =>
+    '<li><span class="j-amt font-display tabular">' + inr(amount) + "</span> → block #" + spend.idx + ": " +
+    esc(spend.note) + " (paid to " + esc(spend.actor) + ")</li>"
+  ).join("");
+  if (stillInPool > 0 && allocations.length > 0) {
+    html += '<li><span class="j-amt font-display tabular">' + inr(stillInPool) + "</span> → still in the pool, waiting for the next spend</li>";
+  }
+  html += '</ul><p class="dim" style="font-size:12px;margin-top:8px">Every step above is a block anyone can verify — no rupee moves off the record.</p></div>';
+  return html;
+}
+
+function bindCampaign(campaign) {
+  $$("[data-quick]").forEach((b) => b.addEventListener("click", () => {
+    $("#donate-amount").value = b.dataset.quick;
+    $$("[data-quick]").forEach((x) => {
+      x.classList.toggle("on", x === b);
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+  }));
+  const donateForm = $("#donateForm");
+  if (donateForm) donateForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const donor = $("#donor-name").value.trim(), amount = Number($("#donate-amount").value);
+    const note = $("#donate-note").value.trim();
+    if (!donor || !(amount >= 1)) {
+      donateMsg = { ok: false, text: "Add the donor's name and an amount of at least ₹1." };
+      renderDonate(); return;
+    }
+    appendBlock(campaign.id, "donation", donor, note || "Donation", Math.round(amount) * 100);
+    donateMsg = { ok: true, text: "Donation sealed into a new block below." };
+    spendMsg = null; verifyMsg = null;
+    award(10); render();
+  });
+  const spendForm = $("#spendForm");
+  if (spendForm) spendForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const paidTo = $("#spend-paidto").value.trim(), purpose = $("#spend-purpose").value.trim();
+    const amount = Number($("#spend-amount").value);
+    if (!paidTo || !purpose || !(amount >= 1)) {
+      spendMsg = { ok: false, text: "Fill in who was paid, what for, and an amount of at least ₹1." };
+      renderDonate(); return;
+    }
+    const balance = campaignBlocks(campaign.id).reduce((s, b) => s + b.amountPaise, 0);
+    if (Math.round(amount) * 100 > balance) {
+      spendMsg = { ok: false, text: "Only " + inr(balance) + " is in the pool — you can't spend more than donors gave. That rule is exactly what the ledger enforces." };
+      renderDonate(); return;
+    }
+    appendBlock(campaign.id, "spend", paidTo, purpose, -Math.round(amount) * 100);
+    spendMsg = { ok: true, text: "Spend recorded on the chain." };
+    donateMsg = null; verifyMsg = null;
+    award(10); render();
+  });
+  const verify = $("#verifyBtn");
+  if (verify) verify.addEventListener("click", () => {
+    const blocks = campaignBlocks(campaign.id);
+    let prevHash = "0000000000000000", brokenAt = null;
+    for (const b of blocks) {
+      const recomputed = blockHash(b.campaignId, b.idx, b.kind, b.actor, b.note, b.amountPaise, b.prevHash);
+      if (b.prevHash !== prevHash || recomputed !== b.hash) { brokenAt = b.idx; break; }
+      prevHash = b.hash;
+    }
+    if (brokenAt === null) {
+      verifyMsg = { ok: true, text: "All " + blocks.length + " blocks re-hashed and linked correctly. Nobody quietly edited history." };
+      award(15);
+    } else {
+      verifyMsg = { ok: false, text: "Block #" + brokenAt + " does not match its fingerprint — something was changed after it was written." };
+    }
+    render();
+  });
+  $$("[data-follow]").forEach((b) => b.addEventListener("click", () => {
+    const id = Number(b.dataset.follow);
+    followId = followId === id ? null : id;
+    renderDonate();
+  }));
+}
+
+// ---- Teach ----
+function renderTeach() {
+  const main = $("#tabContent");
+  const card = FLASHCARDS[cardIdx] || FLASHCARDS[0];
+  let html = '<section class="stack"><div><h2 class="page font-display">Teach it in simple terms</h2>' +
+    '<p class="dim">Everything you need to explain blockchain to students — scripts, analogies and rapid-fire revision.</p></div>';
+
+  html += '<div class="script-card"><h3 class="font-display" style="font-size:20px">The 60-second explanation</h3>' +
+    '<p style="margin-top:8px">“A blockchain is a record book that many computers keep identical copies of. Records are sealed in batches called blocks, and each block carries the fingerprint of the one before it — so changing history breaks the chain where everyone can see. No single person is in charge; the computers follow shared rules to agree on each new block. That\'s why a donation tracker built on it can show every rupee\'s journey, and nobody can quietly rewrite where the money went.”</p></div>';
+
+  html += '<div><h3 class="font-display" style="font-size:24px">One analogy per lesson</h3><ol class="analogy-list">' +
+    LESSONS.map((l, i) =>
+      '<li class="card"><p class="font-display" style="font-weight:800">' + (i + 1) + ". " + esc(l.title) +
+      (state.progress.completedLessons.includes(l.id) ? ' <span class="green" aria-label="lesson completed">✓</span>' : "") + "</p>" +
+      '<p class="small" style="margin-top:4px"><em>' + esc(l.teachScript) + "</em></p>" +
+      '<p class="small dim" style="margin-top:6px">' + esc(l.classroomPrompt) + "</p></li>"
+    ).join("") + "</ol></div>";
+
+  html += '<div><h3 class="font-display" style="font-size:24px">Rapid revision flashcards</h3>' +
+    '<p class="small dim">Tap the card to flip it. Card ' + (cardIdx + 1) + " of " + FLASHCARDS.length + ".</p>" +
+    '<button type="button" class="flash font-display' + (cardFlipped ? " flipped" : "") + '" id="flashCard" aria-label="' +
+    esc(cardFlipped ? "Answer: " + card.back + ". Tap to see the question." : "Question: " + card.front + ". Tap to reveal the answer.") + '">' +
+    esc(cardFlipped ? card.back : card.front) + "</button>" +
+    '<div class="flash-nav"><button type="button" class="btn btn-ghost" id="prevCard">← Previous card</button>' +
+    '<button type="button" class="btn" id="nextCard">Next card →</button></div></div>';
+
+  html += '<div><h3 class="font-display" style="font-size:24px">Glossary — jargon, translated</h3><dl class="glossary">' +
+    GLOSSARY.map((g) => '<div class="g-row"><dt class="font-display">' + esc(g.term) + "</dt><dd>" + esc(g.simple) + "</dd></div>").join("") +
+    "</dl></div>";
+
+  html += '<div class="card"><h3 class="font-display" style="font-size:18px">Host this app on GitHub Pages</h3>' +
+    '<p class="small dim" style="margin-top:4px">This whole app is one static <code>index.html</code> file — no server, no build step. Progress and donations save in each visitor\'s own browser.</p>' +
+    '<ol class="steps">' +
+    "<li>Tap <strong>Download index.html</strong> at the top of this page.</li>" +
+    "<li>On GitHub, create a new public repository (for example <code>blockchain-study-material</code>).</li>" +
+    "<li>Upload the downloaded file as <code>index.html</code> in the repository root.</li>" +
+    "<li>Open the repo's <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, branch <code>main</code>, folder <code>/ (root)</code>, and save.</li>" +
+    "<li>In a minute or two your app is live at <code>https://&lt;your-username&gt;.github.io/blockchain-study-material/</code> — share that link with students.</li>" +
+    "</ol>" +
+    '<div class="row"><button type="button" class="btn btn-gold" id="downloadBtn2">Download index.html</button></div></div>';
+
+  html += '<div class="card"><h3 class="font-display" style="font-size:18px">Start the quest over</h3>' +
+    '<p class="small dim" style="margin-top:4px">Reset XP, lessons and quiz scores — handy before handing the app to a student. Campaigns and ledger blocks stay untouched.</p>';
+  if (!confirmReset) {
+    html += '<div class="row"><button type="button" class="btn btn-danger-ghost" id="resetBtn">↻ Reset my progress</button></div>';
+  } else {
+    html += '<div class="row"><button type="button" class="btn btn-danger" id="resetYes">Yes, reset XP &amp; lessons</button>' +
+      '<button type="button" class="btn btn-ghost" id="resetNo">Keep my progress</button></div>';
+  }
+  html += '<p class="small dim" style="margin-top:16px">Or erase everything saved in this browser, including campaigns and ledger blocks:</p>';
+  if (!confirmErase) {
+    html += '<div class="row"><button type="button" class="btn btn-danger-ghost" id="eraseBtn">Erase all browser data</button></div>';
+  } else {
+    html += '<div class="row"><button type="button" class="btn btn-danger" id="eraseYes">Yes, erase everything</button>' +
+      '<button type="button" class="btn btn-ghost" id="eraseNo">Keep everything</button></div>';
+  }
+  html += "</div></section>";
+  main.innerHTML = html;
+
+  $("#flashCard").addEventListener("click", () => { cardFlipped = !cardFlipped; renderTeach(); });
+  $("#prevCard").addEventListener("click", () => {
+    cardIdx = (cardIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length; cardFlipped = false; renderTeach();
+  });
+  $("#nextCard").addEventListener("click", () => {
+    cardIdx = (cardIdx + 1) % FLASHCARDS.length; cardFlipped = false; renderTeach();
+  });
+  $("#downloadBtn2").addEventListener("click", downloadPage);
+  const rb = $("#resetBtn");
+  if (rb) rb.addEventListener("click", () => { confirmReset = true; renderTeach(); });
+  const ry = $("#resetYes");
+  if (ry) ry.addEventListener("click", () => {
+    const streak = state.progress.streakDays, last = state.progress.lastActiveDate;
+    state.progress = { xp: 0, completedLessons: [], quizBest: {}, labDone: false, streakDays: streak, lastActiveDate: last };
+    labRepaired = false; mined = false; confirmReset = false;
+    save(); render();
+  });
+  const rn = $("#resetNo");
+  if (rn) rn.addEventListener("click", () => { confirmReset = false; renderTeach(); });
+  const eb = $("#eraseBtn");
+  if (eb) eb.addEventListener("click", () => { confirmErase = true; renderTeach(); });
+  const ey = $("#eraseYes");
+  if (ey) ey.addEventListener("click", () => {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    state = freshState();
+    state.progress.streakDays = 1; state.progress.lastActiveDate = todayLocal();
+    selectedCampaignId = null; followId = null; verifyMsg = null; donateMsg = null; spendMsg = null;
+    labChain = null; labTampered = false; labRepaired = false; mined = false; mineNonce = 0;
+    confirmErase = false; confirmReset = false; openLessonId = null;
+    save(); tab = "learn"; window.scrollTo(0, 0); render();
+  });
+  const en = $("#eraseNo");
+  if (en) en.addEventListener("click", () => { confirmErase = false; renderTeach(); });
+}
+
+// ---- Download this page as a standalone index.html for GitHub Pages ----
+function downloadPage() {
+  const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: "text/html" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+$("#downloadBtn").addEventListener("click", downloadPage);
+
+render();
+</script>
+</body>
+</html>
